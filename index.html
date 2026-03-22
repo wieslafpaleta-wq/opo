@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pl" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="description" content="Life OS – Twój cyfrowy asystent życia">
+  <meta name="theme-color" id="theme-color-meta" content="#0d0d1a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="Life OS">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%236c63ff'/><text x='16' y='22' font-size='18' text-anchor='middle' fill='white'>⚡</text></svg>">
+  <title>Life OS ⚡</title>
+</head>
+<body>
+<div id="app">
+
+  <!-- TOP HEADER -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="logo-mark">⚡</div>
+      <div>
+        <div class="topbar-title" id="topbar-title">Dashboard</div>
+        <div class="topbar-date" id="topbar-date"></div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <button class="icon-btn pulse-notif" id="notif-btn" onclick="toggleNotifPanel()">
+        🔔<span class="badge-dot hidden" id="notif-dot"></span>
+      </button>
+      <button class="icon-btn" onclick="toggleTheme()" id="theme-btn">🌙</button>
+      <button class="icon-btn" onclick="navigateTo('settings')">⚙️</button>
+    </div>
+  </header>
+
+  <!-- NOTIFICATION PANEL -->
+  <div class="notif-overlay hidden" id="notif-overlay" onclick="toggleNotifPanel()"></div>
+  <div class="notif-panel hidden" id="notif-panel">
+    <div class="notif-panel-head">
+      <span>🔔 Powiadomienia</span>
+      <button onclick="clearNotifs()">Wyczyść</button>
+    </div>
+    <div id="notif-list"><div class="notif-empty">Brak powiadomień 🎉</div></div>
+  </div>
+
+  <!-- PAGE -->
+  <main class="page" id="page">
+    <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:60vh;gap:16px">
+      <div style="font-size:48px;animation:spin 2s linear infinite">⚡</div>
+      <div style="color:var(--text-2);font-size:14px">Uruchamiam Life OS...</div>
+    </div>
+  </main>
+
+  <!-- BOTTOM NAV -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-mod="dashboard" onclick="navigateTo('dashboard')">
+      <span>🏠</span><span class="nav-lbl">Home</span>
+    </button>
+    <button class="nav-btn" data-mod="tasks" onclick="navigateTo('tasks')">
+      <span>✅</span><span class="nav-lbl">Zadania</span>
+      <span class="nav-badge hidden" id="tasks-badge"></span>
+    </button>
+    <button class="nav-btn" data-mod="habits" onclick="navigateTo('habits')">
+      <span>🔥</span><span class="nav-lbl">Nawyki</span>
+    </button>
+    <button class="fab" onclick="openQuickAdd()"><span>＋</span></button>
+    <button class="nav-btn" data-mod="health" onclick="navigateTo('health')">
+      <span>💪</span><span class="nav-lbl">Zdrowie</span>
+    </button>
+    <button class="nav-btn" data-mod="finance" onclick="navigateTo('finance')">
+      <span>💰</span><span class="nav-lbl">Finanse</span>
+    </button>
+    <button class="nav-btn" data-mod="goals" onclick="navigateTo('goals')">
+      <span>🎯</span><span class="nav-lbl">Cele</span>
+    </button>
+  </nav>
+</div>
+
+<!-- QUICK ADD SHEET -->
+<div class="overlay hidden" id="qa-overlay" onclick="closeQuickAdd()"></div>
+<div class="sheet hidden" id="qa-sheet">
+  <div class="sheet-handle"></div>
+  <div class="sheet-ttl">Szybkie dodaj</div>
+  <div class="qa-grid">
+    <button class="qa-item" onclick="closeQuickAdd();openModal('task')">✅<span>Zadanie</span></button>
+    <button class="qa-item" onclick="closeQuickAdd();openModal('habit')">🔥<span>Nawyk</span></button>
+    <button class="qa-item" onclick="closeQuickAdd();openModal('goal')">🎯<span>Cel</span></button>
+    <button class="qa-item" onclick="closeQuickAdd();openModal('sleep')">😴<span>Sen</span></button>
+    <button class="qa-item" onclick="closeQuickAdd();openModal('workout')">💪<span>Trening</span></button>
+    <button class="qa-item" onclick="closeQuickAdd();openModal('expense')">💸<span>Wydatek</span></button>
+  </div>
+</div>
+
+<!-- MODAL SHEET -->
+<div class="overlay hidden" id="modal-overlay" onclick="closeModal()"></div>
+<div class="sheet hidden" id="modal-sheet" style="max-height:90vh;overflow-y:auto">
+  <div class="sheet-handle"></div>
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+    <div class="sheet-ttl" id="modal-title" style="margin-bottom:0"></div>
+    <button onclick="closeModal()" style="background:var(--surface);border:none;color:var(--text-1);width:32px;height:32px;border-radius:50%;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center">✕</button>
+  </div>
+  <div id="modal-body"></div>
+</div>
+
+<!-- REMINDER POPUP -->
+<div class="reminder-popup hidden" id="reminder-popup">
+  <div style="font-size:32px">⏰</div>
+  <div id="reminder-text" style="font-weight:600;margin:8px 0"></div>
+  <button onclick="document.getElementById('reminder-popup').classList.add('hidden')" style="background:var(--accent);border:none;color:white;padding:8px 20px;border-radius:20px;cursor:pointer;font-weight:600">OK</button>
+</div>
+
+<!-- TOAST -->
+<div id="toasts"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

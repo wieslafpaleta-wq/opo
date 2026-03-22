@@ -1,0 +1,30 @@
+{
+  "name": "Life OS",
+  "short_name": "Life OS",
+  "description": "Twój cyfrowy asystent życia",
+  "start_url": "/Lifeos/index.html",
+  "scope": "/Lifeos/",
+  "display": "standalone",
+  "background_color": "#07070f",
+  "theme_color": "#0d0d1a",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' rx='40' fill='%236c63ff'/><text x='96' y='132' font-size='108' text-anchor='middle' fill='white'>⚡</text></svg>",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='100' fill='%236c63ff'/><text x='256' y='348' font-size='288' text-anchor='middle' fill='white'>⚡</text></svg>",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["productivity", "lifestyle", "health"],
+  "shortcuts": [
+    { "name": "Nowe zadanie", "url": "/Lifeos/?mod=tasks", "description": "Dodaj zadanie" },
+    { "name": "Dodaj wydatek", "url": "/Lifeos/?mod=finance", "description": "Zapisz wydatek" }
+  ]
+}
